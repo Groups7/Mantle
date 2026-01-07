@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 dark:bg-cyber-black font-sans text-gray-900 dark:text-white antialiased transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-100 dark:bg-cyber-dark text-gray-900 dark:text-gray-300 px-4 py-2 rounded-lg font-medium hover:bg-gray-200 dark:hover:bg-cyber-black focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 transition-all duration-200 hover:shadow-md;
+  }
+
+  .btn-outline {
+    @apply border border-primary-400 dark:border-primary-400 bg-white dark:bg-cyber-dark text-primary-700 dark:text-primary-200 px-4 py-2 rounded-lg font-medium hover:bg-primary-50 dark:hover:bg-primary-500/10 hover:border-primary-500 dark:hover:border-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white dark:bg-cyber-dark rounded-xl shadow-card border border-gray-200 dark:border-primary-300 p-6 transition-all duration-200 hover:shadow-elevated;
+  }
+
+  .sidebar-active {
+    @apply bg-primary-500/20 dark:bg-primary-500/20 text-primary-100 dark:text-primary-100 border-l-4 border-primary-400 dark:border-primary-400;
+  }
+
+  .sidebar-item {
+    @apply flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors text-gray-700 dark:text-gray-300 hover:bg-primary-50 dark:hover:bg-primary-500/10 hover:text-primary-700 dark:hover:text-primary-200;
+  }
+}
