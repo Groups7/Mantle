@@ -120,7 +120,7 @@ export const router = createBrowserRouter([
             element: <EditClient />,
           },
           {
-            path: ':clientId/generate',
+            path: ':clientId/chat',
             element: <ClientChat />,
           },
         ],

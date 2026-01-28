@@ -309,7 +309,7 @@ export function EditClient() {
             </Button>
             <Button 
               type="button" 
-              onClick={() => navigate(`/tools/client-activation/${clientId}/generate`)}
+              onClick={() => navigate(`/tools/client-activation/${clientId}/chat`)}
               className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white"
             >
               <SparklesIcon className="h-4 w-4" />

@@ -10,6 +10,9 @@ export interface Site {
   slug: string
   status: SiteStatus
   templateKey: TemplateKey
+  branding?: Branding
+  goal?: SiteGoal
+  description?: string
   createdAt: string
   updatedAt: string
 }

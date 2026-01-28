@@ -789,12 +789,6 @@ ${websiteLink ? `\n**Website:** ${websiteLink}` : ''}
 function generateCompetitorAnalysis(client: any): string {
   const clientName = client?.clientName || 'Client'
   const businessName = client?.businessName || clientName
-  const businessDescription = client?.businessDescription || ''
-  
-  // Determine industry based on description
-  const isTech = businessDescription?.toLowerCase().includes('tech') || businessDescription?.toLowerCase().includes('software')
-  const isRetail = businessDescription?.toLowerCase().includes('retail') || businessDescription?.toLowerCase().includes('shop')
-  const isHealthcare = businessDescription?.toLowerCase().includes('health') || businessDescription?.toLowerCase().includes('medical')
   
   return `# 🏆 Competitor Analysis for ${businessName}
 

@@ -4,7 +4,7 @@ import { usePageEnter } from '@/animations/hooks/usePageEnter'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
-import { proposalsApi, Proposal } from '@/features/proposal-writer/api/proposals.api'
+import { proposalsApi } from '@/features/proposal-writer/api/proposals.api'
 import { queryKeys } from '@/services/queryKeys'
 
 const statusConfig: Record<string, { label: string; variant: 'warning' | 'success' | 'default' }> = {

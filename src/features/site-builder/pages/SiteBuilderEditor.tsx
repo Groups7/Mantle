@@ -8,7 +8,7 @@ import { Card } from '@/components/ui/Card'
 import { siteBuilderApi } from '@/features/site-builder/api/siteBuilder.api'
 import { queryKeys } from '@/services/queryKeys'
 import { HttpError } from '@/services/http'
-import type { SiteStatus } from '@/types/domain'
+import type { Branding, SiteGoal, SiteStatus } from '@/types/domain'
 
 const statusConfig: Record<SiteStatus, { label: string; variant: 'warning' | 'success' }> = {
   DRAFT: { label: 'Draft', variant: 'warning' },
@@ -146,15 +146,27 @@ export function SiteBuilderEditor() {
   })
 
   const site = data?.item
+  
+  interface DraftData {
+    name?: string
+    slug?: string
+    goal?: SiteGoal
+    description?: string
+    branding?: Branding
+  }
+  
   const draft = useMemo(() => {
     if (!siteId) return null
     try {
       const raw = localStorage.getItem(`site-builder:${siteId}:draft`)
-      return raw ? (JSON.parse(raw) as { name?: string; slug?: string }) : null
+      return raw ? (JSON.parse(raw) as DraftData) : null
     } catch {
       return null
     }
   }, [siteId])
+  
+  // Get branding from site or draft
+  const branding = site?.branding || draft?.branding
   const statusMeta = site ? statusConfig[site.status] : statusConfig.DRAFT
   const displayName = site?.name || draft?.name || 'Untitled Site'
   const displaySlug = site?.slug || draft?.slug
@@ -421,6 +433,51 @@ export function SiteBuilderEditor() {
                 ))}
               </div>
             )}
+          </div>
+        </Card>
+      )}
+
+      {/* Branding Section - shown when not in edit mode */}
+      {!isError && !isEditMode && branding && (
+        <Card className="bg-white dark:bg-cyber-dark border-gray-200 dark:border-primary-300">
+          <div className="space-y-4">
+            <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Branding</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="space-y-2">
+                <p className="text-xs text-gray-500 dark:text-gray-400">Primary Color</p>
+                <div className="flex items-center gap-2">
+                  <div
+                    className="h-8 w-8 rounded-lg border border-gray-200 dark:border-primary-300"
+                    style={{ backgroundColor: branding.primaryColor }}
+                  />
+                  <span className="text-sm text-gray-700 dark:text-gray-200">{branding.primaryColor}</span>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <p className="text-xs text-gray-500 dark:text-gray-400">Secondary Color</p>
+                <div className="flex items-center gap-2">
+                  <div
+                    className="h-8 w-8 rounded-lg border border-gray-200 dark:border-primary-300"
+                    style={{ backgroundColor: branding.secondaryColor }}
+                  />
+                  <span className="text-sm text-gray-700 dark:text-gray-200">{branding.secondaryColor}</span>
+                </div>
+              </div>
+              <div className="space-y-2">
+                <p className="text-xs text-gray-500 dark:text-gray-400">Font Family</p>
+                <span className="text-sm text-gray-700 dark:text-gray-200">{branding.fontFamily}</span>
+              </div>
+              {branding.logoUrl && (
+                <div className="space-y-2">
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Logo</p>
+                  <img
+                    src={branding.logoUrl}
+                    alt="Site logo"
+                    className="h-8 w-auto rounded"
+                  />
+                </div>
+              )}
+            </div>
           </div>
         </Card>
       )}

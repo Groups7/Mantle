@@ -181,7 +181,7 @@ export function ClientActivationDashboard() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => navigate(`/tools/client-activation/${client.id}/generate`)}
+                            onClick={() => navigate(`/tools/client-activation/${client.id}/chat`)}
                             className="p-1.5 rounded-md text-gray-500 hover:text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors"
                             title="Generate"
                           >

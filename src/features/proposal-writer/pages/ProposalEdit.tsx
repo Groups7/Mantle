@@ -71,14 +71,6 @@ export function ProposalEdit() {
     })
   }
 
-  const updateContent = <K extends keyof ProposalContent>(
-    section: K, 
-    value: ProposalContent[K]
-  ) => {
-    if (content) {
-      setContent({ ...content, [section]: value })
-    }
-  }
 
   const updateSummary = (field: keyof ProposalContent['summary'], value: string | string[]) => {
     if (content?.summary) {

@@ -21,14 +21,14 @@ const hexColorRegex = /^#([0-9a-fA-F]{6})$/
 const basicInfoSchema = z.object({
   name: z.string().min(3, 'Name must be at least 3 characters.'),
   goal: z.enum(['LEAD_GEN', 'BOOKING', 'WHATSAPP', 'CALL', 'INFO'], {
-    required_error: 'Select a goal.',
+    message: 'Select a goal.',
   }),
   description: z.string().min(10, 'Please describe your website in at least 10 characters.'),
 })
 
 const templateSchema = z.object({
   templateKey: z.enum(['LEAD_GEN', 'PORTFOLIO', 'AGENCY', 'EVENT', 'RESTAURANT'], {
-    required_error: 'Select a template to continue.',
+    message: 'Select a template to continue.',
   }),
 })
 
@@ -110,16 +110,21 @@ const defaultFormState: CreateSitePayload = {
   },
 }
 
-type StepErrors = Record<string, string[]>
+type StepErrors = Record<string, string[] | undefined>
 
 const emptyErrors: StepErrors = {}
 
-const getStepValidation = (stepIndex: number, formState: CreateSitePayload) => {
+interface StepValidationResult {
+  isValid: boolean
+  errors: StepErrors
+}
+
+const getStepValidation = (stepIndex: number, formState: CreateSitePayload): StepValidationResult => {
   if (stepIndex === 0) {
     const result = basicInfoSchema.safeParse(formState)
     return {
       isValid: result.success,
-      errors: result.success ? emptyErrors : result.error.flatten().fieldErrors,
+      errors: result.success ? emptyErrors : (result.error.flatten().fieldErrors as StepErrors),
     }
   }
 
@@ -127,14 +132,14 @@ const getStepValidation = (stepIndex: number, formState: CreateSitePayload) => {
     const result = templateSchema.safeParse({ templateKey: formState.templateKey })
     return {
       isValid: result.success,
-      errors: result.success ? emptyErrors : result.error.flatten().fieldErrors,
+      errors: result.success ? emptyErrors : (result.error.flatten().fieldErrors as StepErrors),
     }
   }
 
   const result = brandingSchema.safeParse(formState.branding)
   return {
     isValid: result.success,
-    errors: result.success ? emptyErrors : result.error.flatten().fieldErrors,
+    errors: result.success ? emptyErrors : (result.error.flatten().fieldErrors as StepErrors),
   }
 }
 
