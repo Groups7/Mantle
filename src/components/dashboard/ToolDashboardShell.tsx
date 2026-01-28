@@ -88,20 +88,22 @@ export function ToolDashboardShell({
       </div>
 
       {/* Quick Actions */}
-      <Card className="bg-white dark:bg-cyber-dark border-gray-200 dark:border-primary-300">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
-        <div className="flex flex-wrap gap-3">
-          {quickActions.map((action, index) => (
-            <Button
-              key={index}
-              onClick={action.onClick}
-              variant={action.variant || 'primary'}
-            >
-              {action.label}
-            </Button>
-          ))}
-        </div>
-      </Card>
+      {quickActions.length > 0 && (
+        <Card className="bg-white dark:bg-cyber-dark border-gray-200 dark:border-primary-300">
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
+          <div className="flex flex-wrap gap-3">
+            {quickActions.map((action, index) => (
+              <Button
+                key={index}
+                onClick={action.onClick}
+                variant={action.variant || 'primary'}
+              >
+                {action.label}
+              </Button>
+            ))}
+          </div>
+        </Card>
+      )}
 
       {/* Recent Items */}
       <Card className="bg-white dark:bg-cyber-dark border-gray-200 dark:border-primary-300">

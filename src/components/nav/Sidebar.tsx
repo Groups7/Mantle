@@ -9,13 +9,20 @@ import {
   AtSymbolIcon,
   CheckCircleIcon,
   CpuChipIcon,
+  UserPlusIcon,
 } from '@heroicons/react/24/outline'
 
 const menuItems = [
+
   {
     label: 'Dashboard',
     path: '/',
     icon: HomeIcon,
+  },
+  {
+    label: 'Client Activation',
+    path: '/tools/client-activation',
+    icon: UserPlusIcon,
   },
   {
     label: 'One Page Site Builder',
@@ -52,6 +59,7 @@ const menuItems = [
     path: '/tools/ai-post-generator',
     icon: CpuChipIcon,
   },
+  
 ]
 
 export function Sidebar() {
@@ -74,7 +82,7 @@ export function Sidebar() {
                   cn(
                     'sidebar-item group rounded-lg px-3 py-2 transition-all duration-200 flex items-center',
                     isActive
-                      ? 'sidebar-active shadow-soft bg-primary-500/20 text-primary-100 border-l-4 border-primary-400'
+                      ? 'sidebar-active shadow-soft bg-primary-500/20 text-primary-700 dark:text-primary-100 border-l-4 border-primary-400'
                       : 'text-gray-700 dark:text-gray-300 hover:bg-primary-50 dark:hover:bg-primary-500/10 hover:text-primary-700 dark:hover:text-primary-200'
                   )
                 }
